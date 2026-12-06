@@ -1,82 +1,179 @@
-Ankur
-Play-based discovery of every child's natural strengths for Indian schools (Class 6B pilot workspace).
-Ankur is designed in alignment with NEP 2020 and NCERT PARAKH Holistic Progress Card (HPC) principles. It helps teachers, students, parents, and principals notice how children approach problems, collaborate, and stay curious across Classroom, Play Lab, and Home—without marks, percentages, rankings, or career predictions.
-Key Capabilities
-Four Role-Based Workspaces
-Teacher Workspace: 1-minute daily noticing, end-of-period multi-child quick recall, optional Gemini-assisted strength tagging (with student names redacted), Class 6B strength matrix, child profile drawers, HPC draft view, and live Play Lab coordination (6B-402).
-Student Play Lab: Interactive play-based missions (Monsoon Rescue, Bridge Builder, Broken Machine), My Sprouts profile, shared-tablet turn switching, bilingual English / ಕನ್ನಡ prompts, and Web Speech read-aloud (en-IN / kn-IN).
-Parent Portal: Evidence-cited term stories in English, Hindi (हिन्दी), and Kannada (ಕನ್ನಡ), WhatsApp card sharing (wa.me links and optional Meta Cloud API integration), and a Home Moment Specificity Helper that gently coaches praise into concrete observable examples.
-Principal Console: School-wide Ask Ankur Q&A grounded in anonymized evidence, private Fairness Check across student groups, DPDP / AI-off governance toggle, academic calendar settings, and an append-only Audit Log.
-Charts, Play Compass & Storytelling Blueprint
-Interactive Discovery Charts: Strength coverage bars, multi-context radar charts, and a non-judgmental Kid-Friendly DISC Play Compass (Bold Trailblazer, Warm Spark, Steady Anchor, Curious Detective).
-Feedback & Support Agent: Built-in feedback drawer persisted via /api/feedback alongside an Ankur Guide support chat (/api/support/chat).
-Anime Story Blueprint & Tech Spec: Accessible inside the portal and at /ankur-blueprint.html, covering product architecture, rubric math, psychometric rationale, data flow, risk controls, and walkthroughs.
-Phase 1 Psychometric Validity & Fairness Controls
-Six Reported + Two Shadow Strengths: Reports pla, dia, per, cur, ide, and col to families while collecting ada and com in teacher-only shadow mode ("Still gathering evidence (not shown to parents yet)").
-Configurable Evidence Rules (EVIDENCE_RULES vp1.0): Centralizes all weights, baselines, familiarity factors, and stage thresholds, stamping raw moment ingredients onto new observations.
-Pseudonymous Research CSV Exports: Downloads code-only (Child 01..10) observation moments and roster metadata with zero student names or parent free-text.
-Blind Expert Coding & Re-Test Support: Logs action-only PlaySessionRecord timelines (never audio/video/free text), tracks shared-tablet turns, pairs 2-week re-test sessions, exports separate blind coding packs vs. Ankur tags, and runs a client-side Cohen's kappa calculator (>= 0.6 target, < 0.4 rethink).
-Choice Pre-Test & Share Check: Lets teachers run anonymous mission choice pre-tests (saving zero observations) and flags skewed mission choices (> 70% rewrite, > 85% do not use).
-Behaviour-Only Persistence: Measures persistence strictly from observed retries and checks after setbacks with zero child self-rating items.
-Fairness Check: Compares observation rates and "showing often" shares by gender, marks band, and home language, suppressing groups < 3 ("Too few to compare"), flagging gaps > 1.5x, and auditing Play Lab familiarity half-weights (0.5x).
-Bilingual Prompts & Local Voice WER Check: Ships reviewed en/kn child prompts (with Phase 2 hi slot kept empty), teacher translation-review tracking, local in-browser Whisper WASM dictation (src/workers/whisperWorker.ts), and pure-TypeScript Word Error Rate (WER) diagnostics storing only metadata (never audio).
-Privacy & AI Guardrails
-Name Redaction: Student names are stripped/pseudonymized before server-side Gemini calls.
-School-Level AI Toggle: Principals can disable AI completely (school.aiEnabled = false), falling back seamlessly to deterministic rule-based synthesis in src/utils/ruleEngine.ts.
-Anti-Ranking Guardrails: Both server (server.ts) and client guardrails scan generated outputs for prohibited ranking, marks, IQ, or career-prediction terms.
-Local Voice Processing: Microphone dictation runs inside the browser via @huggingface/transformers Whisper (whisper-tiny) with zero external audio uploads.
-Tech Stack & Project Structure
-Frontend: React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide icons, Motion
-Backend: Express + TypeScript (tsx server.ts on port 3000, serving Vite middleware in development and dist/ in production)
-AI & Voice: @google/genai (server-side proxy routes under /api/ai/* and /api/support/chat), @huggingface/transformers (client Web Worker)
+ 
+# 🌱 Ankur
+
+> **Discover every child’s natural strengths through play.**
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-87.3%25-3178C6)](...)
+[![License](https://img.shields.io/badge/license-TBD-lightgrey)](...)
+[![NEP 2020](https://img.shields.io/badge/aligned-NEP%202020-orange)](...)
+
+**Ankur** is a play-based discovery platform for Indian schools, aligned with the NEP 2020 and NCERT PARAKH Holistic Progress Card (HPC) principles.
+
+It helps teachers, students, parents, and school leaders notice how children approach challenges—using interactive missions instead of marks, ranking, or IQ-style labels.
+
+---
+
+## ✨ Why Ankur?
+
+Children do not need to be labelled. They need opportunities to demonstrate, reflect, and grow.
+
+Ankur turns classroom observations into:
+
+- 🎮 Interactive play missions
+- 🌱 Evidence-backed strength profiles
+- 📖 Warm, bilingual family stories
+- 🤝 Teacher guidance grounded in observed moments
+- 🔐 Privacy-first AI assistance
+
+---
+
+## 🎮 How It Works
+
+```text
+Play a mission
+      ↓
+Observe a child’s choices
+      ↓
+Capture a meaningful moment
+      ↓
+Understand their strengths
+      ↓
+Share an evidence-based story
+Example mission
+Monsoon Rescue
+
+A child helps a community prepare for heavy rain. Along the way, they choose when to cooperate, plan resources, ask for help, or try a new idea.
+
+Ankur does not judge the answer. It notices the approach.
+
+👥 Four Workspaces
+Workspace	What it helps people do
+Teacher	Record 1-minute observations and review Class 6B strength patterns
+Student Play Lab	Complete missions and build a personal “My Sprouts” profile
+Parent	Read term stories in English, Hindi, or Kannada
+Principal	Review anonymized school insights and AI/privacy settings
+📖 Conversation-Based Stories
+Stories should feel like an interactive conversation instead of a long report.
+
+Text
+🌧️ The rain has started…
+
+A bridge in the village is blocked.
+What will you try first?
+
+[Help a teammate]  [Look for another route]  [Ask for a hint]
+After each choice, Ankur continues with a short scene and one reflection:
+
+“You tried another route after the bridge became blocked.”
+
+The child can then choose how that moment felt:
+
+“That was easy”
+“I needed help”
+“I want to try again”
+🧩 Built For Engagement
+One short decision per screen
+Two or three clear choices
+Friendly illustrations and motion
+Read-aloud and bilingual prompts
+Optional story branching
+Visible progress without rankings
+A small, satisfying story ending
+Evidence details hidden behind “Why is this here?”
+🔐 Privacy and AI Guardrails
+Ankur is designed around privacy and responsible use:
+
+Student names are removed before Gemini requests
+AI calls happen through server-side proxy routes
+School-level administrators can disable AI
+A deterministic rule engine provides fallback responses
+Rank, marks, IQ, and career-prediction language is blocked
+Microphone input is processed locally in the browser
+Research exports use pseudonymous Child 01–10 identifiers
+Evidence and fairness checks reduce unsupported conclusions
+🛠️ Tech Stack
+Area	Technology
+Frontend	React 19, TypeScript, Vite, Tailwind CSS
+Icons and motion	Lucide, Motion
+Backend	Express, TypeScript
+AI	Google Gemini through server-side routes
+Voice	Whisper WASM running in a local Web Worker
+Charts	Interactive radar and strength visualizations
+Database	PLpgSQL-backed persistence
+📁 Project Structure
 Text
 .
-├── server.ts                      # Express server, API routes, guardrails, Vite middleware
-├── index.html                     # SPA entry point
+├── server.ts                 # Express server, APIs, guardrails
+├── index.html                # SPA entry point
 ├── public/
-│   └── ankur-blueprint.html       # Interactive Anime Story Blueprint & Tech Spec
+│   └── ankur-blueprint.html  # Story blueprint and technical specification
 ├── src/
-│   ├── App.tsx                    # Root workspace & role switcher
-│   ├── types.ts                   # Core TypeScript domain types
-│   ├── data/
-│   │   ├── seedData.ts            # Strengths, STRENGTH_STATUS, Class 6B roster, missions
-│   │   └── childTranslations.ts   # English & Kannada child prompts (needsReview tracking)
-│   ├── hooks/
-│   │   └── useAnkurState.ts       # Persistent app state, live Play Lab sync, audit logging
-│   ├── utils/
-│   │   ├── ruleEngine.ts          # EVIDENCE_RULES, local tagger/story/Ask Ankur fallbacks
-│   │   ├── discEngine.ts          # Non-judgmental Kid-Friendly DISC Play Compass
-│   │   └── phase1Validity.ts      # Pseudonymous CSVs, Cohen's kappa, fairness, choice share, WER
-│   ├── services/                  # Client API wrappers (AI, support, voice, WhatsApp)
-│   ├── workers/
-│   │   └── whisperWorker.ts       # Local in-browser Whisper WASM transcription worker
-│   └── components/                # Role workspaces, charts, Play Lab, Phase 1 validity panels
+│   ├── App.tsx               # Workspaces and role switcher
+│   ├── components/           # UI workspaces, Play Lab, and charts
+│   ├── data/                 # Missions, strengths, and translations
+│   ├── hooks/                # Persistent application state
+│   ├── services/             # Client API and voice integrations
+│   ├── utils/                # Evidence rules and rule-based fallbacks
+│   └── workers/              # Local Whisper worker
 └── tests/
-    └── phase1_validity.test.ts    # Automated Phase 1 validity & psychometric checks
-Setup & Commands
-1. Environment Variables
-Copy .env.example and configure secrets in your environment:
-Bash
+    └── phase1_validity.test.ts
+🚀 Getting Started
+1. Configure the environment
+Copy .env.example and add the required values:
+
+bash
 GEMINI_API_KEY="your-gemini-api-key"
 APP_URL="http://localhost:3000"
 
-# Optional Meta WhatsApp Cloud API credentials (server-side only)
+# Optional Meta WhatsApp Cloud API credentials
 WHATSAPP_ACCESS_TOKEN=""
 WHATSAPP_PHONE_NUMBER_ID=""
 WHATSAPP_VERIFY_TOKEN=""
-2. Install Dependencies & Run Dev Server
-Bash
+2. Install and run
+bash
 npm install
 npm run dev
-The app and API listen on http://localhost:3000 (health check at GET /api/health).
-3. Build, Lint & Run Validity Tests
-Bash
-# TypeScript check
+Open:
+
+Text
+http://localhost:3000
+The API health check is available at:
+
+Text
+GET /api/health
+🧪 Quality and Validation
+bash
+# TypeScript validation
 npm run lint
 
-# Run Phase 1 psychometric & validity test suite
+# Phase 1 psychometric and validity tests
 npx tsx tests/phase1_validity.test.ts
 
-# Production build & start
+# Production build
 npm run build
+
+# Start the production server
 npm start
+🗺️ Recommended Next Screens
+For the first experience
+Mission selection
+A short illustrated introduction
+Three decision-based story moments
+One child reflection
+A personalised story ending
+Optional parent or teacher sharing
+For the conversation prototype
+Start with one mission and one story path. Test:
+
+Whether children understand every choice
+Whether the story is short enough
+Whether the UI feels playful rather than evaluative
+Whether teachers trust the observations
+Whether AI and rule-based output stay consistent
+🌈 Design Principles
+Play first: interactions should feel natural, not like a test
+Observe, don’t rank: strengths are contextual, not fixed labels
+Say less: keep the interface short and let children explore
+Make AI understandable: show why evidence supports a story
+Protect students: pseudonymize, redact, and minimize data
+Support growth: describe possible next steps rather than fixed identities
