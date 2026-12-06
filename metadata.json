@@ -1,0 +1,6 @@
+{
+  "name": "Ankur",
+  "description": "Play-based discovery of every child's natural strengths for Indian schools — Class 6B pilot workspace and Gemini-assisted evidence synthesis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

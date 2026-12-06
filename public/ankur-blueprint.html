@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankur — Complete Anime Blueprint, Journeys, Exact Rubric Math, Setup &amp; Adoption Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F7F9FC;
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --slate: #475569;
+      --muted: #64748B;
+      --cobalt: #2563EB;
+      --cobalt-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --sun: #FBBF24;
+      --amber-soft: #FEF3C7;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --crimson: #DC2626;
+      --crimson-soft: #FEF2F2;
+      --navy: #0F1F3D;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4, .display { font-family: 'Fraunces', Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--cobalt);
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px;
+      border: 2px solid var(--ink);
+    }
+    .ep-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 4px 0; }
+    .ep-btn {
+      border: 1.5px solid rgba(15,23,42,0.16); background: #fff; color: var(--slate);
+      padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .ep-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .cta-app {
+      background: var(--sun); color: var(--ink); border: 2px solid var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+    }
+
+    /* Manga Panel Frame */
+    .manga-panel {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+      margin: 28px 0;
+    }
+    .manga-dark {
+      background: var(--navy);
+      color: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--cobalt);
+      padding: 32px;
+      margin: 28px 0;
+    }
+    .ep-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cobalt);
+      margin-bottom: 8px;
+    }
+    .ep-tag-dark { color: var(--sun); }
+    .speech-bubble {
+      position: relative;
+      background: var(--cobalt-soft);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+    .speech-bubble strong { color: var(--cobalt); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+    .hero-copy { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .hero-art { background: #E2E8F0; border-left: 2.5px solid var(--ink); min-height: 320px; }
+    .hero-art img, .panel-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; margin: 0; }
+    h2 { font-size: clamp(22px, 2.5vw, 30px); line-height: 1.2; margin: 0 0 10px 0; }
+    h3 { font-size: 17px; margin: 0 0 6px 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--canvas);
+      border: 1.5px solid rgba(15,23,42,0.14);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card-white { background: #fff; }
+    .pad { padding: 30px; }
+
+    .formula-box {
+      background: #0F1F3D;
+      color: #E2E8F0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+    }
+    .formula-box .hl { color: #FBBF24; font-weight: 600; }
+    .formula-box .gr { color: #34D399; font-weight: 600; }
+    .formula-box .bl { color: #38BDF8; font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(15,23,42,0.1); vertical-align: top; }
+    th { font-size: 11.5px; color: var(--muted); background: var(--canvas); font-weight: 600; }
+    .table-wrap { overflow-x: auto; border: 1.5px solid rgba(15,23,42,0.12); border-radius: 12px; background: #fff; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    }
+    .b-blue { background: var(--cobalt-soft); color: #1E40AF; }
+    .b-green { background: var(--emerald-soft); color: #065F46; }
+    .b-amber { background: var(--amber-soft); color: #92400E; }
+    .b-red { background: var(--crimson-soft); color: #991B1B; }
+
+    .sim-box {
+      background: var(--canvas); border: 2px solid var(--ink); border-radius: 14px; padding: 20px;
+    }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .sim-btn {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid rgba(15,23,42,0.2);
+      background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sim-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+    .step-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--slate); }
+    .step-list li { margin-bottom: 6px; }
+
+    footer {
+      padding: 36px 0 60px; text-align: center; color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hero-art { border-left: 0; border-top: 2.5px solid var(--ink); }
+      .ep-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot">A</span>
+        <span>Ankur · Complete Blueprint</span>
+      </a>
+      <nav class="ep-nav">
+        <a class="ep-btn" href="#ep1">01 Purpose &amp; PR</a>
+        <a class="ep-btn" href="#ep2">02 Journeys &amp; Features</a>
+        <a class="ep-btn" href="#ep3">03 Setup Guide</a>
+        <a class="ep-btn" href="#ep4">04 Exact Rubric &amp; Math</a>
+        <a class="ep-btn" href="#ep5">05 Adoption &amp; Reading</a>
+        <a class="ep-btn" href="#ep6">06 Tech &amp; AI Trust</a>
+        <a class="ep-btn" href="#ep7">07 Risks &amp; Pitch</a>
+      </nav>
+      <a class="cta-app" href="/">Open Live Ankur App →</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- PROLOGUE HERO -->
+    <section class="manga-panel hero-grid">
+      <div class="hero-copy">
+        <div>
+          <div class="ep-tag">SEASON 1 · MASTER PRODUCT, PSYCHOMETRY &amp; DEPLOYMENT HANDBOOK</div>
+          <h1>Before marks label a child, notice how their mind sprouts.</h1>
+          <p style="color:var(--slate); margin-top:12px;">
+            This interactive anime chronicle is Ankur's complete living manual: <strong>PR Release, End-to-End Role Journeys, Detailed Feature Specs, How-To Setup Guide, Exact Mathematical Rubric &amp; DISC Equations, Research Justification, Adoption KPIs, Stakeholder Reading Handbook, Tech Data Flow, AI Trust Audit, and Pitch Deck</strong>.
+          </p>
+        </div>
+
+        <div class="speech-bubble">
+          <strong>Narrator (Class 6B Courtyard):</strong> "Ankur means <em>sprout</em>. A 20-minute written quiz sees only what a child memorised under a ticking clock. Ankur watches across Classroom, Play Lab, and Home — turning 1-minute moments into an NEP 2020 Holistic Progress Story with zero marks or rankings."
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="#ep2" class="cta-app" style="background:var(--cobalt); color:#fff; border-color:var(--ink);">Walkthrough Journeys &amp; Features</a>
+          <a href="#ep4" class="ep-btn">Inspect Exact Rubric Math</a>
+          <a href="#ep5" class="ep-btn">How to Read &amp; Adoption KPIs</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/src/assets/images/anime_ankur_awakening_1795947121040.jpg" alt="Class 6 students testing a bamboo bridge and water wheel in sunlit courtyard" />
+      </div>
+    </section>
+
+    <!-- EPISODE 1: PURPOSE, VISION, VALUES, PRINCIPLES & PR/MARKETING -->
+    <section id="ep1" class="manga-panel pad">
+      <div class="ep-tag">EPISODE 01 · PURPOSE, VISION, VALUES, OPERATING PRINCIPLES &amp; PRESS RELEASE</div>
+      <h2>Why Ankur Exists — Press Release &amp; North Star</h2>
+      <p style="color:var(--slate); max-width:80ch;">
+        <strong>Press Release Headline:</strong> <em>Ankur Launches Play-Based Natural Strength Discovery for Indian Schools — Replacing High-Stress Rankings with NEP 2020 Multi-Context Holistic Stories in English, Hindi, and Kannada.</em>
+      </p>
+
+      <div class="grid-4" style="margin-top:18px;">
+        <div class="card">
+          <span class="badge b-blue">Purpose</span>
+          <h3 style="margin-top:8px;">Notice Before Narrowing</h3>
+          <p style="font-size:13px; color:var(--slate); margin:0;">Surface curiosity, persistence, diagnosis, planning, and care in 10–13-year-olds before exam scores become their whole identity.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-green">Vision</span>
+          <h3 style="margin-top:8px;">Every Classroom a Studio</h3>
+          <p style="font-size:13px; color:var(--slate); margin:0;">Unite 1-minute teacher noticing, hands-on Play Labs, and home-language family stories into living Holistic Progress Cards.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-amber">Core Values</span>
+          <h3 style="margin-top:8px;">Dignity Over Labels</h3>
+          <p style="font-size:13px; color:var(--slate); margin:0;">Zero marks, zero percentiles, zero career predictions, and family stories written respectfully in English, Hindi, or Kannada.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-blue">5 Operating Principles</span>
+          <h3 style="margin-top:8px;">Evidence Across Places</h3>
+          <p style="font-size:13px; color:var(--slate); margin:0;">2+ contexts for Consistent · Human teacher final say · Offline deterministic fallback · Local Whisper audio · DPDP name redaction.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px; background:var(--navy); color:#fff; border-color:var(--ink);">
+        <h3 style="color:var(--sun);">90-Second Marketing Demo Script (4 Beats)</h3>
+        <div class="grid-4" style="margin-top:12px;">
+          <div><strong style="color:#38BDF8;">0:00 · Teacher</strong><br /><span style="font-size:12px; color:#CBD5E1;">Taps Whisper mic, speaks a 1-sentence moment; Gemini suggests 1–2 strengths with names redacted.</span></div>
+          <div><strong style="color:#34D399;">0:25 · Play Lab</strong><br /><span style="font-size:12px; color:#CBD5E1;">Student plays Bridge Builder; rebuilding twice silently records Persistence &amp; syncs live.</span></div>
+          <div><strong style="color:#FBBF24;">0:50 · Parent</strong><br /><span style="font-size:12px; color:#CBD5E1;">Reads EN/HI/KN story + kid-friendly DISC compass, clicks citation IDs, adds Home Moment.</span></div>
+          <div><strong style="color:#fff;">1:15 · Principal</strong><br /><span style="font-size:12px; color:#CBD5E1;">Inspects charts, asks Ask Ankur over anonymized evidence, and toggles AI or Discovery Day release.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 2: COMPLETE WALKTHROUGH OF ALL 4 JOURNEYS & DETAILED FEATURES -->
+    <section id="ep2" class="manga-panel">
+      <div class="hero-grid">
+        <div class="pad">
+          <div class="ep-tag">EPISODE 02 · STEP-BY-STEP JOURNEY WALKTHROUGH &amp; FEATURE CATALOG</div>
+          <h2>Four Voices, One Connected Discovery Loop</h2>
+          <p style="font-size:13.5px; color:var(--slate);">
+            Every action in one portal flows straight into the others via LocalStorage + Express live sync (<span class="mono">/api/sync</span>) + browser BroadcastChannel.
+          </p>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card card-white">
+              <span class="badge b-blue">Journey 1 · Teacher (Ritu)</span>
+              <h3 style="margin-top:6px;">Daily 60-Second Loop</h3>
+              <ol class="step-list">
+                <li><strong>Home Bento:</strong> Opens Teacher Home to see Class 6B readiness, Weekly Momentum sparkline, and 1-click jump to Noticing.</li>
+                <li><strong>Noticing Tab (1-min log):</strong> Picks student, Context (<span class="mono">Class / Play Lab / Home</span>), Signal (<span class="mono">Demonstrated / Persisted / Self-directed</span>), and types or speaks via offline Whisper mic.</li>
+                <li><strong>AI Strength Tagger:</strong> Clicks <em>Suggest strengths</em>; names redact before Gemini returns 1–2 strengths + brief rationale.</li>
+                <li><strong>End-of-Period Recall:</strong> Speaks/pastes a multi-student paragraph; AI splits it into editable drafts per child.</li>
+                <li><strong>Class 6B Matrix:</strong> Scans all 10 students × 8 strengths (<span class="mono">— / ● / ●● / ◆</span>); clicks any child for Strength Web radar + DISC Compass + HPC Card.</li>
+                <li><strong>Play Lab &amp; Reports:</strong> Opens session code <span class="mono">6B-402</span>, watches student picks arrive live, and shares Parent Cards on WhatsApp.</li>
+              </ol>
+            </div>
+
+            <div class="card card-white">
+              <span class="badge b-green">Journey 2 · Student (Meera / Rohan)</span>
+              <h3 style="margin-top:6px;">Play Lab &amp; My Sprouts</h3>
+              <ol class="step-list">
+                <li><strong>Join Session:</strong> Selects child profile and joins active Play Lab (<span class="mono">6B-402</span>).</li>
+                <li><strong>Mission 1 — Monsoon Rescue:</strong> 3-step choice adventure (map inspection, relief camp layout, calm radio update) logging Curiosity/Planning/Communication.</li>
+                <li><strong>Mission 2 — Bridge Builder:</strong> Picks deck (<span class="mono">single / truss / arch</span>) &amp; joint (<span class="mono">rope / pegs</span>); 1st-try <span class="mono">truss+pegs</span> logs Planning; rebuilding $\ge 2$ times logs Persistence automatically.</li>
+                <li><strong>Mission 3 — Broken Machine:</strong> Inspects 3 mechanisms (intake wheel, brass pinion gear, sluice valve) to isolate root-cause fault and log Diagnosis.</li>
+                <li><strong>My Sprouts Tab:</strong> Explores personal <strong>8-Strength Discovery Web</strong> (radar) and <strong>Play &amp; Work Style Compass</strong> (kid-friendly DISC blend with positive growth tips).</li>
+              </ol>
+            </div>
+
+            <div class="card card-white">
+              <span class="badge b-amber">Journey 3 · Parent (Priya / Neha)</span>
+              <h3 style="margin-top:6px;">Home Co-Observer &amp; Language Portal</h3>
+              <ol class="step-list">
+                <li><strong>Term Story Tab:</strong> Picks child and switches language (<span class="mono">English / हिन्दी / ಕನ್ನಡ</span>); reads narrative with clickable observation ID chips that highlight exact moments.</li>
+                <li><strong>Visual Digest:</strong> Views <strong>3-Context Balance Donut</strong> and <strong>Parent-friendly DISC Compass</strong> explaining how the child collaborates and problem-solves.</li>
+                <li><strong>Home Moment Tab + Specificity Helper:</strong> Logs real home action; clicking <em>Check specificity</em> gently coaches vague praise ("very smart") into concrete observable moments.</li>
+                <li><strong>Parent Card Tab:</strong> Grants/revokes DPDP consent, reviews summary + Strength Web, and shares via WhatsApp.</li>
+              </ol>
+            </div>
+
+            <div class="card card-white">
+              <span class="badge b-blue">Journey 4 · Principal (Deshmukh)</span>
+              <h3 style="margin-top:6px;">School Governance &amp; Ask Ankur</h3>
+              <ol class="step-list">
+                <li><strong>Overview Charts:</strong> Monitors KPIs (Total Moments, Class/Play/Home split, Term Stories Ready <span class="mono">X/10</span>), Context Donut, Weekly Momentum, Class DISC Style Mix, and Stacked 8-Strength Bars.</li>
+                <li><strong>Ask Ankur Tab:</strong> Queries school patterns (e.g., Play Lab vs. Classroom strengths) over anonymized snapshots with citations + next step.</li>
+                <li><strong>Settings &amp; Controls:</strong> Configures school calendar, regional language, reminder time, WhatsApp webhook status, <strong>Discovery Day Release</strong>, and the <strong>AI On/Off kill switch</strong>, plus inspects the append-only <strong>Audit Log</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art panel-art">
+          <img src="/src/assets/images/anime_personas_squad_1795947121012.jpg" alt="Four Indian school personas together: student, teacher, parent, principal" />
+        </div>
+      </div>
+
+      <!-- Detailed Feature Catalog Table -->
+      <div class="pad" style="border-top:1.5px solid rgba(15,23,42,0.12);">
+        <h3>Complete Feature-by-Feature Deep Dive</h3>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Where It Lives</th><th>How It Works Under the Hood</th><th>Safety / Reliability Built In</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>In-Browser Whisper Voice</strong></td>
+                <td>Top Bar Mic &amp; Teacher Noticing / Recall</td>
+                <td>Runs <span class="mono">Xenova/whisper-tiny</span> (quantized <span class="mono">q8</span> WASM via <span class="mono">@huggingface/transformers</span>) locally at 16 kHz. Parses commands ("Show Meera's story in Hindi", "Log for Aarav...") via local parser.</td>
+                <td>Zero audio leaves the school device; zero transcription API keys or token fees; falls back to text command box if mic unavailable.</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Discovery Charts</strong></td>
+                <td>All 4 Portals (<span class="mono">DiscoveryCharts.tsx</span>)</td>
+                <td>Custom pure SVG charts: <em>8-Strength Radar Web</em>, <em>3-Context Donut</em>, <em>Stacked Strength Bars</em>, <em>Weekly Momentum Sparkline</em>, and <em>DISC Style Compass</em>.</td>
+                <td>Zero third-party chart telemetry; hover/focus interactive inspection; strictly numeric-rank-free visual storytelling.</td>
+              </tr>
+              <tr>
+                <td><strong>Kid-Friendly DISC Compass</strong></td>
+                <td>Student Sprouts, Teacher Drawer, Parent Story, Principal Overview</td>
+                <td>Maps 8 strengths + signals + Play Lab picks into 4 positive energies: <em>Bold Trailblazer (D)</em>, <em>Warm Spark (I)</em>, <em>Steady Anchor (S)</em>, <em>Curious Detective (C)</em>.</td>
+                <td>Ipsative 100% blend with 0.60 baseline floor on every energy — prevents 0% deficits or clinical personality labels.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Tab Live Play Lab Sync</strong></td>
+                <td>Teacher Play Lab ↔ Student Play Lab</td>
+                <td>Combines <span class="mono">BroadcastChannel</span> (same-browser instant sync) + <span class="mono">GET/POST /api/sync</span> polling every 1.2s for cross-device tabs.</td>
+                <td>Optimistic version timestamps + automatic localStorage persistence with 1-click Reset Pilot Data.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini AI Suite + Rule Fallback</strong></td>
+                <td>Server Proxy (<span class="mono">/api/ai/*</span>) + <span class="mono">ruleEngine.ts</span></td>
+                <td>5 endpoints: <span class="mono">/tag</span>, <span class="mono">/recall</span>, <span class="mono">/check-example</span>, <span class="mono">/story</span>, <span class="mono">/ask</span> using <span class="mono">gemini-4-hydrogen</span> &amp; <span class="mono">gemini-3.1-flash-lite</span> JSON schemas.</td>
+                <td>Client redacts names to <span class="mono">Child 01..10</span>; Principal AI-Off toggle switches 100% to local deterministic rules.</td>
+              </tr>
+              <tr>
+                <td><strong>Support Agent &amp; Feedback Drawer</strong></td>
+                <td>Floating Button &amp; Portal Menu</td>
+                <td><span class="mono">POST /api/support/chat</span> answers onboarding/rubric questions; <span class="mono">GET/POST /api/feedback</span> persists role-tagged 1–5★ feedback to <span class="mono">.ankur-feedback.json</span>.</td>
+                <td>Input length limits, role/category allowlists, and non-judgmental guardrail checks on agent replies.</td>
+              </tr>
+              <tr>
+                <td><strong>WhatsApp Parent Loop</strong></td>
+                <td>Teacher Reports &amp; Parent Story/Card</td>
+                <td>Zero-config <span class="mono">wa.me</span> prefilled message links + optional Meta Graph API v21.0 outbound (<span class="mono">/api/whatsapp/send</span>) &amp; inbound webhook (<span class="mono">/api/whatsapp/webhook</span>).</td>
+                <td>Guardrail check blocks sending any message containing marks, ranks, or career predictions (HTTP 422).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 3: HOW-TO SETUP GUIDE -->
+    <section id="ep3" class="manga-panel pad">
+      <div class="ep-tag">EPISODE 03 · HOW-TO SETUP GUIDE (PILOT MODE, SCHOOL CONFIG &amp; SELF-HOSTING)</div>
+      <h2>How to Set Up Ankur in 3 Tiers</h2>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <span class="badge b-green">Tier 1 · Zero-Setup Instant Pilot</span>
+          <h3 style="margin-top:8px;">Ready in 10 Seconds</h3>
+          <ol class="step-list">
+            <li>Open the app — Class 6B (10 coded students, 31 starter moments across Class, Play Lab, Home) loads automatically.</li>
+            <li>Use <strong>Teacher Portal → Play Lab</strong> (code <span class="mono">6B-402</span>) or open a second tab in <strong>Student Portal</strong> to watch live sync.</li>
+            <li>Click the top-bar <strong>Mic</strong> once to trigger the one-time ~40 MB in-browser Whisper download (cached in browser thereafter; zero tokens needed).</li>
+            <li>Parent WhatsApp links work immediately via <span class="mono">wa.me</span> deep links—no Meta business setup required for pilot demos.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge b-blue">Tier 2 · School Admin Setup</span>
+          <h3 style="margin-top:8px;">Inside Principal → Settings</h3>
+          <ol class="step-list">
+            <li>Set <strong>School Name</strong>, <strong>Class Label</strong> (e.g. Class 6B), <strong>Academic Year Start Month</strong> (e.g. June), and <strong>Exam Reflection Months</strong>.</li>
+            <li>Pick default <strong>Regional Language</strong> (<span class="mono">English / हिन्दी / ಕನ್ನಡ</span>) for Parent Stories and home prompts.</li>
+            <li>Set daily 1-minute <strong>Teacher Noticing Reminder</strong> time (default <span class="mono">15:45</span>).</li>
+            <li>Toggle <strong>AI Processing</strong> ON (redacted Gemini) or OFF (100% local deterministic Rule Engine).</li>
+            <li>Keep <strong>Discovery Day Release</strong> paused until Term Stories Ready hits target, then release to families with one click.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge b-amber">Tier 3 · Developer / Server Setup</span>
+          <h3 style="margin-top:8px;">Self-Hosting &amp; Optional Secrets</h3>
+          <ol class="step-list">
+            <li><strong>Install &amp; Run:</strong> <span class="mono">npm install</span> → <span class="mono">npm run dev</span> (Express + Vite on port <span class="mono">3000</span>) or <span class="mono">npm run build &amp;&amp; npm start</span>.</li>
+            <li><strong>Required for AI Routes:</strong> Set <span class="mono">GEMINI_API_KEY</span> in server environment (<span class="mono">.env</span> / Secrets). Never expose to client bundles.</li>
+            <li><strong>Optional WhatsApp Cloud API:</strong> Add <span class="mono">WHATSAPP_ACCESS_TOKEN</span>, <span class="mono">WHATSAPP_PHONE_NUMBER_ID</span>, and <span class="mono">WHATSAPP_VERIFY_TOKEN</span>; point Meta webhook to <span class="mono">/api/whatsapp/webhook</span>.</li>
+            <li><strong>State Files:</strong> Pilot sync writes <span class="mono">.ankur-live-state.json</span> and feedback writes <span class="mono">.ankur-feedback.json</span> (swap for PostgreSQL/Firestore for multi-school production).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 4: EXACT RUBRIC CALCULATION & RESEARCH JUSTIFICATION -->
+    <section id="ep4" class="manga-panel pad">
+      <div class="ep-tag">EPISODE 04 · EXACT RUBRIC &amp; DISC MATHEMATICAL SPECIFICATION + PSYCHOMETRIC RESEARCH</div>
+      <h2>Exact Calculations — Zero Black-Box Magic</h2>
+      <p style="color:var(--slate); max-width:82ch;">
+        Every stage badge, Holistic Progress Card readiness check, and Kid-Friendly DISC percentage in Ankur is computed deterministically on verified observation records. Below are the exact formulas executed in <span class="mono">ruleEngine.ts</span> and <span class="mono">discEngine.ts</span>.
+      </p>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div>
+          <h3>1. Exact Strength Stage Rubric (<span class="mono">getChildGrowthStage</span>)</h3>
+          <div class="formula-box">
+Given observations <span class="hl">O</span>, student <span class="hl">s</span>, strength <span class="hl">c ∈ {8 strengths}</span>:<br/>
+1. Matching set:  <span class="bl">M(s,c)</span> = { o ∈ O | o.sid = s ∧ c ∈ o.c }<br/>
+2. Moment count:  <span class="bl">N(s,c)</span> = |M(s,c)|<br/>
+3. Context count: <span class="bl">K(s,c)</span> = |{ o.ctx | o ∈ M(s,c) }|, ctx ∈ {class, play, home}<br/><br/>
+Piecewise Growth Stage:<br/>
+• <span class="hl">None (—)</span>       : N(s,c) = 0<br/>
+• <span class="bl">Emerging (●)</span>   : N(s,c) = 1<br/>
+• <span class="gr">Noticed (●●)</span>   : N(s,c) = 2  ∧  K(s,c) = 1<br/>
+• <span class="hl">Consistent (◆)</span> : K(s,c) ≥ 2  ∨  N(s,c) ≥ 3
+          </div>
+
+          <h3 style="margin-top:18px;">2. Exact HPC Readiness &amp; Signal Weights</h3>
+          <div class="formula-box">
+Student-level Holistic Progress Card threshold:<br/>
+• <span class="bl">T(s)</span> = |{ o ∈ O | o.sid = s }|  (total moments across all strengths)<br/>
+• <span class="bl">C(s)</span> = |{ o.ctx | o ∈ O ∧ o.sid = s }|  (unique contexts)<br/>
+• <span class="gr">HPC_Ready(s)</span> ⇔  <span class="hl">T(s) ≥ 3  ∧  C(s) ≥ 2</span><br/><br/>
+Observation Signal Multiplier <span class="hl">w_sig(o.sig)</span>:<br/>
+• <span class="bl">can</span> (Demonstrated with task)  = <span class="gr">1.00</span><br/>
+• <span class="bl">persist</span> (Retried after setback) = <span class="gr">1.15</span> (+0.35 direct S boost)<br/>
+• <span class="bl">choose</span> (Self-directed choice)   = <span class="gr">1.25</span> (+0.35 direct D boost)<br/>
+• <span class="bl">Play Lab Pick (p)</span>              = <span class="gr">0.70</span> weight on picked strength
+          </div>
+        </div>
+
+        <div>
+          <h3>3. Exact Kid-Friendly Ipsative DISC Equations (<span class="mono">computeChildDiscProfile</span>)</h3>
+          <div class="formula-box">
+For each energy <span class="hl">k ∈ {C, D, S, I}</span>:<br/>
+1. Non-zero baseline floor (no harsh 0% deficits):<br/>
+   <span class="bl">E_k⁽⁰⁾ = 0.60</span>  ∀ k ∈ {C, D, S, I}<br/><br/>
+2. Accumulate weighted teacher/play/home observations <span class="hl">O_s</span>:<br/>
+   <span class="bl">E_k</span> += Σ_{o ∈ O_s} [ Σ_{c ∈ o.c} (W[c, k] × w_sig(o.sig)) ]<br/>
+         + 0.35 · I(o.sig = "persist" ∧ k = S)<br/>
+         + 0.35 · I(o.sig = "choose"  ∧ k = D)<br/><br/>
+3. Accumulate Play Lab stealth telemetry picks <span class="hl">P_s</span>:<br/>
+   <span class="bl">E_k</span> += Σ_{p ∈ P_s} (W[p.type, k] × 0.70)<br/><br/>
+4. Largest-Remainder (Hamilton) 100% Normalization:<br/>
+   <span class="gr">exact_k = (E_k / Σ_j E_j) × 100</span><br/>
+   floor_k = ⌊exact_k⌋;  rem = 100 − Σ_j floor_j<br/>
+   Add +1 to top <span class="hl">rem</span> energies sorted by (exact_k − floor_k) ⇒ <span class="gr">Σ_k % ≡ 100%</span>
+          </div>
+
+          <div class="sim-box" style="margin-top:16px;">
+            <div style="font-size:13px; font-weight:700;">Live Exact-Math Rubric &amp; DISC Simulator (Mirrors Codebase Weights)</div>
+            <div class="sim-controls">
+              <button class="sim-btn" onclick="simAdd('class','pla','can')">+ Class Planning (can)</button>
+              <button class="sim-btn" onclick="simAdd('play','per','persist')">+ Play Bridge Rebuild (persist)</button>
+              <button class="sim-btn" onclick="simAdd('play','dia','choose')">+ Machine Fault Trace (choose)</button>
+              <button class="sim-btn" onclick="simAdd('home','col','choose')">+ Home Helping (choose)</button>
+              <button class="sim-btn" onclick="simAdd('class','ide','can')">+ Class Idea Layout (can)</button>
+              <button class="sim-btn" onclick="simReset()">Reset Sim</button>
+            </div>
+            <div id="sim-output" style="font-size:12.5px; color:var(--ink);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact 8x4 Weight Matrix Table -->
+      <h3 style="margin-top:24px;">4. Exact Strength-to-DISC Weight Matrix <span class="mono">W[c, k]</span></h3>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Strength (<span class="mono">c</span>)</th>
+              <th>Primary Behavioral Cue</th>
+              <th class="mono">D (Trailblazer)</th>
+              <th class="mono">I (Warm Spark)</th>
+              <th class="mono">S (Steady Anchor)</th>
+              <th class="mono">C (Curious Detective)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            <tr><td><strong>Curiosity (cur)</strong></td><td style="font-family:inherit;">Asks why, inspects parts, checks clues</td><td>0.20</td><td>0.20</td><td>0.10</td><td><strong>0.80</strong></td></tr>
+            <tr><td><strong>Persistence (per)</strong></td><td style="font-family:inherit;">Rebuilds, adjusts 1 variable after setback</td><td><strong>0.65</strong></td><td>0.10</td><td>0.55</td><td>0.25</td></tr>
+            <tr><td><strong>Planning (pla)</strong></td><td style="font-family:inherit;">Sketches, sequences steps before acting</td><td>0.25</td><td>0.10</td><td>0.25</td><td><strong>0.85</strong></td></tr>
+            <tr><td><strong>Diagnosis (dia)</strong></td><td style="font-family:inherit;">Traces root fault, compares clues</td><td>0.30</td><td>0.10</td><td>0.15</td><td><strong>0.90</strong></td></tr>
+            <tr><td><strong>Ideas (ide)</strong></td><td style="font-family:inherit;">Invents multiple alternative layouts</td><td>0.45</td><td><strong>0.80</strong></td><td>0.15</td><td>0.25</td></tr>
+            <tr><td><strong>Collaboration (col)</strong></td><td style="font-family:inherit;">Helps teammates, includes quieter peers</td><td>0.15</td><td>0.55</td><td><strong>0.85</strong></td><td>0.10</td></tr>
+            <tr><td><strong>Communication (com)</strong></td><td style="font-family:inherit;">Explains calmly, translates steps clearly</td><td>0.30</td><td><strong>0.85</strong></td><td>0.45</td><td>0.20</td></tr>
+            <tr><td><strong>Adaptability (ada)</strong></td><td style="font-family:inherit;">Pivots smoothly when constraints shift</td><td><strong>0.55</strong></td><td>0.40</td><td><strong>0.55</strong></td><td>0.20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Research Done For Selecting This Rubric -->
+      <h3 style="margin-top:26px;">5. Research Behind Selecting This Rubric (Why Not Marks, Likert 1–5, or Normative Percentiles?)</h3>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr><th>Research Pillar</th><th>What We Studied &amp; Rejected</th><th>Exact Design Choice Selected in Ankur</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>APA / AERA / NCME Standards (2014)</strong></td>
+              <td>Rejected timed 1–100 quizzes &amp; single-sitting rubrics that suffer from <em>construct-irrelevant variance</em> (handwriting speed, test anxiety).</td>
+              <td><strong>Concrete behavioral moments:</strong> Requires observable action verbs rather than trait adjectives; separates evidence capture from synthesis.</td>
+            </tr>
+            <tr>
+              <td><strong>NEP 2020 &amp; NCERT PARAKH HPC</strong></td>
+              <td>Rejected end-of-term teacher-only checklists that overload staff in April/March and omit family voice.</td>
+              <td><strong>360° Triangulation Threshold (<span class="mono">T ≥ 3 ∧ C ≥ 2</span>):</strong> Cards unlock only when at least 2 independent microsystems contribute.</td>
+            </tr>
+            <tr>
+              <td><strong>Bronfenbrenner Ecological Systems (1979)</strong></td>
+              <td>Rejected classroom-only grading, which misses silent learners who lead outdoors or tinker at home.</td>
+              <td><strong>Context-first promotion:</strong> 2 moments in 1 context = <em>Noticed</em>; 2+ contexts = immediate <em>Consistent</em> regardless of 3rd moment.</td>
+            </tr>
+            <tr>
+              <td><strong>Shute Stealth Assessment (2011) &amp; Mislevy ECD</strong></td>
+              <td>Rejected visible game timers, "You failed" popups, and overt survey quizzes inside student activities.</td>
+              <td><strong>Stealth Play Lab telemetry:</strong> Bridge Builder tracks rebuild count (<span class="mono">bridgeAttempts ≥ 2 → Persistence</span>) without failing the student.</td>
+            </tr>
+            <tr>
+              <td><strong>Dweck (2006) &amp; Vygotsky ZPD (1978)</strong></td>
+              <td>Rejected fixed-trait labels ("gifted", "weak", "born engineer") that discourage effort after mistakes.</td>
+              <td><strong>Developmental stage labels + Signal Boost:</strong> <span class="mono">Emerging → Noticed → Consistent</span> with <span class="mono">persist (1.15×)</span> &amp; <span class="mono">choose (1.25×)</span> weighting.</td>
+            </tr>
+            <tr>
+              <td><strong>Ipsative Non-Normative DISC</strong></td>
+              <td>Rejected corporate normative DISC quadrants that box children into 1 rigid color or create peer rank hierarchies.</td>
+              <td><strong>Intra-individual 100% blend with 0.60 baseline floor:</strong> Every child visibly holds all 4 energies; growth tips suggest complementary habits.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EPISODE 5: ADOPTION METRICS & HOW TO READ IT (SCHOOL / PARENT / TEACHER) -->
+    <section id="ep5" class="manga-panel pad">
+      <div class="ep-tag">EPISODE 05 · ADOPTION METRICS, CALCULATIONS &amp; STAKEHOLDER READING HANDBOOK</div>
+      <h2>How Adoption Is Measured &amp; What's In It for Each Role</h2>
+
+      <h3>1. Exact Adoption &amp; Health Metrics Formulas</h3>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr><th>Adoption Metric</th><th>Exact Calculation Formula</th><th>Healthy Pilot Target</th><th>Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HPC Readiness Rate</strong></td>
+              <td class="mono">(|{ s ∈ S : T(s) ≥ 3 ∧ C(s) ≥ 2 }| / |S|) × 100%</td>
+              <td class="mono">≥ 85% by Week 6</td>
+              <td>Measures whether every child (not just vocal ones) has multi-context evidence ready for Discovery Day.</td>
+            </tr>
+            <tr>
+              <td><strong>Context Balance Split</strong></td>
+              <td class="mono">(Count(ctx) / |O|) × 100% for ctx ∈ {class, play, home}</td>
+              <td class="mono">≥ 20% each context</td>
+              <td>Prevents "classroom-only capture"; confirms Play Lab and Parent Home voices are actively contributing.</td>
+            </tr>
+            <tr>
+              <td><strong>Weekly Discovery Momentum</strong></td>
+              <td class="mono">W(k) = |{ o ∈ O : o.wk = k }| for k = 1..7</td>
+              <td class="mono">Steady / rising W(k)</td>
+              <td>Detects teacher drop-off early (e.g., if Week 4 dips below 3 moments/class, trigger reminder nudge).</td>
+            </tr>
+            <tr>
+              <td><strong>Teacher Logging Friction</strong></td>
+              <td class="mono">Median(Voice/Recall note seconds) &amp; % Voice-assisted</td>
+              <td class="mono">≤ 60 sec / note</td>
+              <td>Proves 1-minute teacher promise is real via Whisper dictation &amp; multi-child recall splitting.</td>
+            </tr>
+            <tr>
+              <td><strong>Parent Engagement &amp; Consent</strong></td>
+              <td class="mono">Consent% = (|Consented| / |S|)×100; Home% = |O_home| / |O|</td>
+              <td class="mono">≥ 75% consent &amp; ≥ 1 home note/child</td>
+              <td>Measures family trust and clarity of EN/HI/KN stories shared over WhatsApp.</td>
+            </tr>
+            <tr>
+              <td><strong>Hidden Talent Discovery</strong></td>
+              <td class="mono">Play-Only Lift = Strengths Consistent in Play/Home but 0 in Class</td>
+              <td class="mono">≥ 30% of cohort</td>
+              <td>Quantifies how many quiet learners reveal Persistence, Diagnosis, or Leadership missed by written exams.</td>
+            </tr>
+            <tr>
+              <td><strong>Guardrail Integrity Rate</strong></td>
+              <td class="mono">(Outputs passing checkGuardrail / Total AI outputs) × 100%</td>
+              <td class="mono">100.0%</td>
+              <td>Ensures zero marks, percentiles, IQ terms, or career predictions ever reach parents or cards.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:26px;">2. What's In It &amp; How to Read Ankur (School · Teacher · Parent)</h3>
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="card" style="background:var(--cobalt-soft);">
+          <span class="badge b-blue">For Schools &amp; Principals</span>
+          <h3 style="margin-top:8px;">What's In It</h3>
+          <p style="font-size:12.5px; color:var(--slate); margin:0 0 10px;">
+            Effortless NEP 2020 PARAKH compliance, zero teacher burnout at term end, objective proof of Play Lab ROI, and full DPDP AI governance.
+          </p>
+          <strong style="font-size:12px;">How to Read Your Console:</strong>
+          <ul class="step-list">
+            <li><strong>Term Stories Ready (<span class="mono">X/10</span>):</strong> Children meeting <span class="mono">≥3 moments, ≥2 contexts</span>. Click <em>Release term stories</em> only when near 10/10.</li>
+            <li><strong>3-Context Donut:</strong> If <em>Home</em> slice is &lt;20%, send a WhatsApp Home Moment nudge before Discovery Day.</li>
+            <li><strong>Class DISC Mix &amp; Stacked Bars:</strong> Shows natural energy diversity across Class 6B—spot under-represented contexts (e.g., Diagnosis high in Play Lab, low in Class) to adjust lesson plans.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background:var(--emerald-soft);">
+          <span class="badge b-green">For Teachers</span>
+          <h3 style="margin-top:8px;">What's In It</h3>
+          <p style="font-size:12.5px; color:var(--slate); margin:0 0 10px;">
+            Save hours of manual report-card writing: speak a 20-second note after period, auto-collect Play Lab evidence, and get instant draft summaries.
+          </p>
+          <strong style="font-size:12px;">How to Read Your Workspace:</strong>
+          <ul class="step-list">
+            <li><strong>Class 6B Matrix:</strong> Scan symbols left-to-right: <span class="mono">—</span> means not noticed yet (opportunity to rotate stations), <span class="mono">●</span> Emerging, <span class="mono">●●</span> Noticed, <span class="mono">◆</span> Consistent.</li>
+            <li><strong>Child Strength Web (Radar):</strong> Tall spikes show anchor strengths; flat edges are unexplored corners to invite gently in next week's Play Lab.</li>
+            <li><strong>Child DISC Compass:</strong> Use primary + secondary blend to form balanced lab pairs (e.g., pair a <em>Warm Spark</em> with a <em>Curious Detective</em>).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background:var(--amber-soft);">
+          <span class="badge b-amber">For Parents</span>
+          <h3 style="margin-top:8px;">What's In It</h3>
+          <p style="font-size:12.5px; color:var(--slate); margin:0 0 10px;">
+            No comparison stress or red-ink percentages—receive a warm, honest story in Hindi, Kannada, or English showing how your child thinks and cares.
+          </p>
+          <strong style="font-size:12px;">How to Read Your Child's Portal:</strong>
+          <ul class="step-list">
+            <li><strong>Term Story + IDs (<span class="mono">o35</span>):</strong> Tap any highlighted ID chip to verify the exact real-world moment behind the sentence.</li>
+            <li><strong>3-Context Donut:</strong> See how school, Play Lab, and home moments combine into one 360° picture.</li>
+            <li><strong>DISC Compass Percentages:</strong> Read the top two styles as <em>current favorite energies</em>, never scores—50% doesn't mean "half smart", it means half their observed moments leaned there! Try the <em>At home this month</em> curiosity prompt together.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 6: TECH SPEC, DATA FLOW, AI VS NON-AI & TRUST -->
+    <section id="ep6" class="manga-panel">
+      <div class="pad">
+        <div class="ep-tag">EPISODE 06 · TECHNICAL ARCHITECTURE, DATA FLOW, AI VS. NON-AI &amp; TRUST</div>
+        <h2>End-to-End Privacy-First Data Flow</h2>
+        <p style="color:var(--slate); font-size:14px;">
+          <strong>Stack:</strong> React 19 + TypeScript + Tailwind CSS v4 + Custom SVG Charts · Express (<span class="mono">server.ts</span>) · <span class="mono">@google/genai</span> (<span class="mono">gemini-4-hydrogen</span> / <span class="mono">gemini-3.1-flash-lite</span>) · In-Browser Whisper WASM (<span class="mono">@huggingface/transformers</span> <span class="mono">whisper-tiny q8</span>).
+        </p>
+
+        <!-- Visual SVG Data Flow Diagram -->
+        <div style="overflow-x:auto; margin-top:18px;">
+          <svg viewBox="0 0 980 240" style="width:100%; min-width:760px; background:#F8FAFC; border:1.5px solid rgba(15,23,42,0.14); border-radius:16px;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A" />
+              </marker>
+            </defs>
+            <rect x="20" y="24" width="210" height="192" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+            <text x="36" y="52" font-size="13" font-weight="700" fill="#2563EB">1. Browser Workspace</text>
+            <text x="36" y="76" font-size="11" fill="#334155">• 4-Role UI + SVG Charts</text>
+            <text x="36" y="96" font-size="11" fill="#334155">• Rubric + DISC Math (Local)</text>
+            <text x="36" y="116" font-size="11" fill="#059669" font-weight="600">• Whisper WASM Voice (Offline)</text>
+            <text x="36" y="136" font-size="11" fill="#334155">• Rule Engine Offline Mode</text>
+            <text x="36" y="156" font-size="11" fill="#64748B">• LocalStorage + Broadcast</text>
+
+            <line x1="230" y1="120" x2="295" y2="120" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="300" y="42" width="180" height="156" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+            <text x="316" y="70" font-size="13" font-weight="700" fill="#065F46">2. DPDP Redaction</text>
+            <text x="316" y="94" font-size="11" fill="#0F172A">• Strip student names</text>
+            <text x="316" y="114" font-size="11" fill="#0F172A">• Map to Child 01..10</text>
+            <text x="316" y="134" font-size="11" fill="#0F172A">• Anonymized snapshot</text>
+            <text x="316" y="154" font-size="11" fill="#047857" font-weight="600">• Respect AI On/Off switch</text>
+
+            <line x1="480" y1="120" x2="545" y2="120" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="550" y="24" width="200" height="192" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+            <text x="566" y="52" font-size="13" font-weight="700" fill="#2563EB">3. Express Proxy (server.ts)</text>
+            <text x="566" y="76" font-size="11" fill="#334155">• /api/ai/tag &amp; /recall</text>
+            <text x="566" y="96" font-size="11" fill="#334155">• /api/ai/story (EN/HI/KN)</text>
+            <text x="566" y="116" font-size="11" fill="#334155">• /api/ai/ask &amp; /check-example</text>
+            <text x="566" y="136" font-size="11" fill="#334155">• /api/support/chat &amp; /feedback</text>
+            <text x="566" y="156" font-size="11" fill="#334155">• /api/whatsapp/* &amp; /api/sync</text>
+            <text x="566" y="176" font-size="11" fill="#DC2626" font-weight="600">• Guardrail regex post-filter</text>
+
+            <line x1="750" y1="120" x2="805" y2="120" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="810" y="48" width="150" height="144" rx="14" fill="#0F1F3D" stroke="#0F172A" stroke-width="2" />
+            <text x="826" y="76" font-size="13" font-weight="700" fill="#FBBF24">4. Gemini API</text>
+            <text x="826" y="100" font-size="11" fill="#E2E8F0">gemini-4-hydrogen</text>
+            <text x="826" y="120" font-size="11" fill="#E2E8F0">Strict JSON schemas</text>
+            <text x="826" y="140" font-size="11" fill="#38BDF8">Server-only API key</text>
+            <text x="826" y="160" font-size="11" fill="#34D399">Zero student PII sent</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-grid" style="border-top:1.5px solid rgba(15,23,42,0.12);">
+        <div class="pad">
+          <div class="grid-2">
+            <div class="card card-white">
+              <span class="badge b-green">NOT AI (100% Deterministic &amp; Local)</span>
+              <ul class="step-list">
+                <li><strong>Rubric Progression:</strong> Exact <span class="mono">Emerging / Noticed / Consistent</span> rules.</li>
+                <li><strong>Kid-Friendly DISC:</strong> Weighted ipsative matrix math + Hamilton rounding.</li>
+                <li><strong>Whisper Voice Notes:</strong> Local <span class="mono">whisper-tiny</span> WASM inside browser.</li>
+                <li><strong>Redaction &amp; Guardrails:</strong> Name stripping + banned-word blocklist.</li>
+                <li><strong>Rule Engine Mode:</strong> Full EN/HI/KN stories &amp; Q&amp;A when AI is Off.</li>
+              </ul>
+            </div>
+            <div class="card card-white">
+              <span class="badge b-blue">AI-Powered (Gemini via Server Proxy)</span>
+              <ul class="step-list">
+                <li><strong>Strength Suggestions:</strong> Maps classroom prose to 1–2 strengths + reason.</li>
+                <li><strong>Multi-Child Recall Splitter:</strong> Splits spoken recaps into child drafts.</li>
+                <li><strong>Multilingual Term Stories:</strong> EN/HI/KN stories citing exact observation IDs.</li>
+                <li><strong>Parent Specificity Helper:</strong> Coaches praise into concrete moments.</li>
+                <li><strong>Ask Ankur &amp; Support Guide:</strong> School pattern Q&amp;A &amp; user onboarding chat.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="speech-bubble" style="margin-top:16px; background:var(--emerald-soft);">
+            <strong>6 Reasons Schools &amp; Families Trust Ankur:</strong> (1) First-name-only Parent Cards with explicit consent toggle · (2) Name redaction before AI transit · (3) Clickable Observation ID citations on every generated story · (4) Principal one-click "AI Off" kill switch · (5) Append-only audit log · (6) Guardrail blocks marks, percentiles, IQ, or career predictions.
+          </div>
+        </div>
+        <div class="hero-art panel-art">
+          <img src="/src/assets/images/anime_shield_guardian_1795947121989.jpg" alt="Prism privacy shield filtering student notebooks while blocking grading stamps" />
+        </div>
+      </div>
+    </section>
+
+    <!-- EPISODE 7: RISKS, AUDIT & PITCH DECK -->
+    <section id="ep7" class="manga-panel pad">
+      <div class="ep-tag">EPISODE 07 · RISK CONTROLS, VULNERABILITIES, HONEST SELF-AUDIT &amp; PITCH DECK</div>
+      <h2>Risk Matrix &amp; What Must Improve Before District Scale</h2>
+
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr><th>Risk / Vulnerability</th><th>Current Control</th><th>Residual Gap / Production Hardening Needed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Child PII Exposure to LLM</strong></td>
+              <td><span class="badge b-green">Active</span> Client redacts names to <span class="mono">Child 01..10</span> before <span class="mono">/api/ai/*</span>.</td>
+              <td>Add server-side NER scrubbing for nicknames or parent names typed in free text.</td>
+            </tr>
+            <tr>
+              <td><strong>Toxic Labels / Hallucinations</strong></td>
+              <td><span class="badge b-green">Active</span> Strict JSON schema, cite-only prompts, and regex blocklist (<span class="mono">checkGuardrail</span>).</td>
+              <td>Extend guardrail checks natively into Hindi (Devanagari) &amp; Kannada phrasing.</td>
+            </tr>
+            <tr>
+              <td><strong>Demo Persistence &amp; Role Switching</strong></td>
+              <td><span class="badge b-amber">Pilot Only</span> LocalStorage + JSON (<span class="mono">.ankur-live-state.json</span>) + single-click portal switch.</td>
+              <td>Production needs PostgreSQL/Firestore DB, school SSO/RBAC auth, and tenant isolation.</td>
+            </tr>
+            <tr>
+              <td><strong>Psychometric Calibration</strong></td>
+              <td><span class="badge b-amber">Heuristic Weights</span> Transparent <span class="mono">8×4</span> DISC &amp; rubric rules grounded in APA/PARAKH theory.</td>
+              <td>Conduct empirical inter-rater reliability &amp; longitudinal study across 5–10 partner schools.</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp Automation</strong></td>
+              <td><span class="badge b-green">Ready</span> Safe <span class="mono">wa.me</span> links work zero-config; Cloud API webhook wired.</td>
+              <td>Verify Meta Business account &amp; approved message templates for bulk school broadcasts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card" style="background:var(--emerald-soft);">
+          <h3 style="color:#065F46;">What's Good Right Now</h3>
+          <ul class="step-list">
+            <li>Complete 4-role loop (Teacher, Student, Parent, Principal) synced live end-to-end.</li>
+            <li>Visual charts (8-Strength Radar, Context Donut, DISC Compass, Stacked Bars) replace text overload.</li>
+            <li>Free offline in-browser Whisper voice notes + instant deterministic Rule Engine fallback.</li>
+            <li>Multilingual EN/HI/KN parent stories with citation highlighting &amp; WhatsApp sharing.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--amber-soft);">
+          <h3 style="color:#92400E;">What Needs Improvement</h3>
+          <ul class="step-list">
+            <li>Real database + role-gated authentication before live student PII is entered.</li>
+            <li>Batch quick-tagging UX validated in 40-student Indian classrooms.</li>
+            <li>Additional Play Lab missions beyond Monsoon Rescue, Bridge Builder &amp; Broken Machine.</li>
+            <li>Formal CBSE / NCERT PARAKH print-ready PDF export template.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="manga-dark" style="margin-bottom:0;">
+        <div class="ep-tag ep-tag-dark">PITCH DECK LOGIC · SCHOOL BOARD &amp; INVESTOR SUMMARY</div>
+        <h2 style="color:#fff;">From Compliance Burden to Every Child's Discovery Moment</h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:18px;">
+            <div class="mono" style="font-size:11px; color:var(--sun);">01 · PROBLEM</div>
+            <h3 style="color:#fff; margin-top:6px;">Marks Hide 80% of Talent</h3>
+            <p style="font-size:13px; color:#CBD5E1; margin:0;">Written exams miss curiosity, persistence, and diagnosis—while NEP 2020 Holistic Progress Cards bury teachers in paperwork.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:18px;">
+            <div class="mono" style="font-size:11px; color:#34D399;">02 · SOLUTION</div>
+            <h3 style="color:#fff; margin-top:6px;">60s Voice + Play Lab + Home</h3>
+            <p style="font-size:13px; color:#CBD5E1; margin:0;">Teachers speak 1-minute moments; students solve hands-on missions; parents add home stories in EN/HI/KN over WhatsApp.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:18px;">
+            <div class="mono" style="font-size:11px; color:#38BDF8;">03 · MOAT &amp; GTM WEDGE</div>
+            <h3 style="color:#fff; margin-top:6px;">6-Week Class 6 Pilot</h3>
+            <p style="font-size:13px; color:#CBD5E1; margin:0;">Zero-rank psychometry, offline Whisper WASM, and parent WhatsApp pull turn 1 teacher + 1 Play Lab slot/week into school-wide adoption.</p>
+          </div>
+        </div>
+        <div style="margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid rgba(255,255,255,0.15); padding-top:18px;">
+          <div style="font-size:13px; color:#CBD5E1;">
+            <strong style="color:#fff;">Live Pilot Ready:</strong> Try every workflow, chart, voice command, and DISC compass inside Class 6B.
+          </div>
+          <a href="/" class="cta-app">Launch Interactive Class 6B Demo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ankur — Play-Based Natural Strength Discovery · Complete Blueprint, Journeys, Exact Rubric Math, Setup &amp; Adoption Handbook
+  </footer>
+
+  <script>
+    const WEIGHTS = {
+      cur: { D: 0.20, I: 0.20, S: 0.10, C: 0.80 },
+      per: { D: 0.65, I: 0.10, S: 0.55, C: 0.25 },
+      pla: { D: 0.25, I: 0.10, S: 0.25, C: 0.85 },
+      dia: { D: 0.30, I: 0.10, S: 0.15, C: 0.90 },
+      ide: { D: 0.45, I: 0.80, S: 0.15, C: 0.25 },
+      col: { D: 0.15, I: 0.55, S: 0.85, C: 0.10 },
+      com: { D: 0.30, I: 0.85, S: 0.45, C: 0.20 },
+      ada: { D: 0.55, I: 0.40, S: 0.55, C: 0.20 }
+    };
+    const SIG_BOOST = { can: 1.00, persist: 1.15, choose: 1.25 };
+    const CTX_LABELS = { class: 'Classroom', play: 'Play Lab', home: 'Home' };
+    const simState = { obs: [] };
+
+    function renderSim() {
+      const el = document.getElementById('sim-output');
+      if (!el) return;
+      if (simState.obs.length === 0) {
+        el.innerHTML = '<em>Click any moment button above to compute exact Rubric Stage, HPC Readiness, and Hamilton-normalized DISC percentages.</em>';
+        return;
+      }
+      const ctxSet = new Set(simState.obs.map(o => o.ctx));
+      const count = simState.obs.length;
+      const stage = (ctxSet.size >= 2 || count >= 3) ? '◆ Consistent' : count === 2 ? '●● Noticed' : '● Emerging';
+      const hpcReady = (count >= 3 && ctxSet.size >= 2) ? 'YES (≥3 moments & ≥2 contexts)' : 'Not yet (needs ≥3 moments & ≥2 contexts)';
+
+      const totals = { D: 0.60, I: 0.60, S: 0.60, C: 0.60 };
+      simState.obs.forEach(o => {
+        const w = WEIGHTS[o.str];
+        const boost = SIG_BOOST[o.sig] || 1.0;
+        totals.D += w.D * boost;
+        totals.I += w.I * boost;
+        totals.S += w.S * boost;
+        totals.C += w.C * boost;
+        if (o.sig === 'persist') totals.S += 0.35;
+        if (o.sig === 'choose') totals.D += 0.35;
+      });
+      const grand = totals.D + totals.I + totals.S + totals.C;
+      const items = ['C', 'D', 'S', 'I'].map(k => {
+        const exact = (totals[k] / grand) * 100;
+        return { k, exact, floor: Math.floor(exact), raw: totals[k].toFixed(2) };
+      });
+      let rem = 100 - items.reduce((s, it) => s + it.floor, 0);
+      [...items].sort((a, b) => (b.exact - b.floor) - (a.exact - a.floor)).forEach(it => {
+        if (rem > 0) { it.floor += 1; rem -= 1; }
+      });
+      const pct = Object.fromEntries(items.map(it => [it.k, it.floor]));
+      const raw = Object.fromEntries(items.map(it => [it.k, it.raw]));
+
+      el.innerHTML = `
+        <div style="margin-bottom:5px;"><strong>Evidence:</strong> ${count} moment(s) across ${ctxSet.size} context(s) (${[...ctxSet].map(c => CTX_LABELS[c]).join(', ')})</div>
+        <div style="margin-bottom:5px;"><strong>Rubric Stage:</strong> <span style="color:var(--cobalt); font-weight:700;">${stage}</span> · <strong>HPC Ready:</strong> <span style="font-weight:700;">${hpcReady}</span></div>
+        <div class="mono" style="font-size:11.5px; color:var(--slate); margin-bottom:4px;">Raw E_k (floor 0.60): C=${raw.C}, D=${raw.D}, S=${raw.S}, I=${raw.I}</div>
+        <div><strong>Normalized DISC Blend (Σ=100%):</strong> C Curious Detective ${pct.C}% · D Bold Trailblazer ${pct.D}% · S Steady Anchor ${pct.S}% · I Warm Spark ${pct.I}%</div>
+      `;
+    }
+    window.simAdd = function(ctx, str, sig) {
+      simState.obs.push({ ctx, str, sig });
+      renderSim();
+    };
+    window.simReset = function() {
+      simState.obs = [];
+      renderSim();
+    };
+    renderSim();
+  </script>
+</body>
+</html>
