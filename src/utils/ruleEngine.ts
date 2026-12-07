@@ -125,7 +125,10 @@ export function getChildGrowthStage(
 }
 
 // Rule-based strength tagging (used strictly when school.aiEnabled === false)
-export function ruleBasedTagNote(text: string): { ids: StrengthId[]; reason: string } {
+export function ruleBasedTagNote(
+  text: string,
+  { defaultToCuriosity = true }: { defaultToCuriosity?: boolean } = {},
+): { ids: StrengthId[]; reason: string } {
   const t = text.toLowerCase();
   const hits: StrengthId[] = [];
   const rules: [StrengthId, RegExp][] = [
@@ -143,7 +146,7 @@ export function ruleBasedTagNote(text: string): { ids: StrengthId[]; reason: str
     if (regex.test(t)) hits.push(id);
     if (hits.length === 2) break;
   }
-  if (hits.length === 0) hits.push("cur");
+  if (hits.length === 0 && defaultToCuriosity) hits.push("cur");
 
   const labels = hits.map((id) => STRENGTH_BY_ID[id].shortName).join(" and ");
   return {

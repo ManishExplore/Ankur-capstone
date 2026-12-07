@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createInitialState } from "../data/seedData";
+import { clearGuidedClips } from "../services/guidedClipStore";
 import type {
   AnkurAppState,
   AuditEntry,
@@ -411,6 +412,7 @@ export function useAnkurState() {
       // Ignore
     }
     fetch("/api/sync", { method: "DELETE" }).catch(() => {});
+    void clearGuidedClips().catch(() => {});
   }, []);
 
   return {

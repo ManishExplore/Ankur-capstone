@@ -6,6 +6,7 @@ import {
   Compass,
   Play,
   RotateCcw,
+  Mic,
   Users,
   Volume2,
   Wrench,
@@ -30,6 +31,7 @@ import type {
 } from "../types";
 import { filterReportedObservations } from "../utils/ruleEngine";
 import { DiscCompassChart, StrengthRadarChart } from "./DiscoveryCharts";
+import { GuidedChallenge } from "./GuidedChallenge";
 import { ResilientImage } from "./SproutMark";
 
 export type StudentTab = "missions" | "sprouts";
@@ -48,6 +50,7 @@ interface StudentPlayLabProps {
   ) => void;
   onRecordPlaySession: (rec: Omit<PlaySessionRecord, "id">) => void;
   onRecordChoiceCheckRun: (run: Omit<ChoiceCheckRun, "id" | "ts">) => void;
+  onSaveGuidedObservation: (observation: Omit<Observation, "id" | "seq">) => void;
 }
 
 export function StudentPlayLab({
@@ -61,6 +64,7 @@ export function StudentPlayLab({
   onRecordPick,
   onRecordPlaySession,
   onRecordChoiceCheckRun,
+  onSaveGuidedObservation,
 }: StudentPlayLabProps) {
   const defaultChildLang: ChildLanguage =
     state.school.regionalLanguage === "kn" ? "kn" : "en";
@@ -72,6 +76,7 @@ export function StudentPlayLab({
   const [turnStudentId, setTurnStudentId] = useState<string>("mee");
 
   const [activeMission, setActiveMission] = useState<MissionId | null>(initialMission);
+  const [guidedOpen, setGuidedOpen] = useState(false);
 
   const [rescueStep, setRescueStep] = useState<0 | 1 | 2 | 3>(0);
   const [rescueNotes, setRescueNotes] = useState<string[]>([]);
@@ -367,6 +372,20 @@ export function StudentPlayLab({
     }
   };
 
+  if (guidedOpen && activeTab === "missions" && !choiceCheckMode && !activeMission) {
+    const guidedStudentId = sharedTablet ? turnStudentId : studentId;
+    return (
+      <GuidedChallenge
+        key={`${guidedStudentId}:${childLang}:${state.school.aiEnabled}`}
+        studentId={guidedStudentId}
+        language={childLang}
+        aiEnabled={state.school.aiEnabled}
+        onClose={() => setGuidedOpen(false)}
+        onSave={onSaveGuidedObservation}
+      />
+    );
+  }
+
   return (
     <div className="space-y-8">
       {choiceCheckMode && (
@@ -449,6 +468,13 @@ export function StudentPlayLab({
           </select>
         </div>
       </div>
+
+      {activeTab === "missions" && !choiceCheckMode && !activeMission && (
+        <button type="button" className="guided-primary" onClick={() => setGuidedOpen(true)}>
+          <Mic className="h-4 w-4" />
+          {childLang === "kn" ? "ಮಾರ್ಗದರ್ಶಿತ ಸವಾಲು" : "Guided Challenge"}
+        </button>
+      )}
 
       {/* Shared Tablet Turn Bar (for multi-child team coding validity) */}
       {activeTab === "missions" && !choiceCheckMode && (

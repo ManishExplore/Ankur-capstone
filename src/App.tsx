@@ -459,6 +459,7 @@ export default function App() {
                 onRecordPick={addPlayPick}
                 onRecordPlaySession={recordPlaySession}
                 onRecordChoiceCheckRun={recordChoiceCheckRun}
+                onSaveGuidedObservation={(observation) => addObservation(observation, "student")}
               />
             )}
 

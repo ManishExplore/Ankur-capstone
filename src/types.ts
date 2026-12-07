@@ -12,6 +12,22 @@ export type ChildLanguage = "en" | "kn";
 
 export type MissionId = "rescue" | "bridge" | "machine";
 
+export type GuidedChallengeMode = "voice" | "creative" | "performance";
+
+export interface GuidedChallengeAssessment {
+  evidence: string;
+  reflection?: string;
+  strengths: StrengthId[];
+  signal: ObservationSignal;
+  source: "ai" | "rules";
+}
+
+export interface GuidedChallengeClip {
+  id: string;
+  startSeconds: number;
+  durationSeconds: number;
+}
+
 export type Gender = "girl" | "boy" | "other";
 
 export type MarksBand = "emerging" | "middle" | "high";
@@ -63,6 +79,12 @@ export interface Observation {
   isTeam?: boolean;
   isFamiliar?: boolean;
   missionId?: MissionId;
+  guidedChallenge?: {
+    mode: GuidedChallengeMode;
+    source: GuidedChallengeAssessment["source"];
+    clip?: GuidedChallengeClip;
+    coverage?: { checked: number; captured: number };
+  };
 }
 
 export interface PlayPick {

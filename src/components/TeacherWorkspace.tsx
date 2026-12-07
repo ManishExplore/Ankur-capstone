@@ -40,6 +40,7 @@ import {
   ResearchAndValidityToolsPanel,
 } from "./Phase1ValidityPanels";
 import { WhatsAppSharePanel } from "./WhatsAppSharePanel";
+import { GuidedClipPlayer } from "./GuidedClipPlayer";
 import type {
   AnkurAppState,
   ChildLanguage,
@@ -879,6 +880,20 @@ export function TeacherWorkspace({
                           </span>
                         </div>
                         <p className="text-sm text-[#334155]">{o.text}</p>
+                        {o.guidedChallenge && (
+                          <p className="text-xs text-slate-600">
+                            {o.guidedChallenge.source === "ai" ? "AI-assisted observation" : "Rule-based observation"}
+                            {o.guidedChallenge.coverage && ` · ${o.guidedChallenge.coverage.checked}/${o.guidedChallenge.coverage.captured} video segments checked`}
+                          </p>
+                        )}
+                        {o.guidedChallenge?.clip && (
+                          <details className="space-y-2 text-xs text-slate-700">
+                            <summary className="cursor-pointer font-medium">
+                              Evidence clip · {Math.round(o.guidedChallenge.clip.durationSeconds)} sec
+                            </summary>
+                            <GuidedClipPlayer id={o.guidedChallenge.clip.id} />
+                          </details>
+                        )}
                       </div>
                     ))}
                   </div>
